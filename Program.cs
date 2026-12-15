@@ -1,4 +1,4 @@
-﻿//*******************************************************************************************************************
+//*******************************************************************************************************************
 //* Практическая_17                                                                                                 *
 //* Выполнила: Абдурахманова Х.Р., группа 2ИСП                                                                      *
 //* Задание: Политическая организация страны. Наследование                                                          *
@@ -13,12 +13,12 @@ namespace Pr_17
         abstract class Politic //класс 
         {
             protected string countryName;//название страны
-            //public string magazineName { get; set; } = "ПроПолитику";//название газеты
+            protected string name; //название социального клапана
             protected ushort publicationDate;//дата публикации материала
             protected string group; //партия
             protected uint populationThen; //количество последователей на момент публикации
             protected uint populationNow; //количество последователей сейчас
-            protected bool vote; //проголосуете ли вы за эту партию
+            //protected bool vote; //проголосуете ли вы за эту партию
 
             public Politic()
             {
@@ -53,6 +53,27 @@ namespace Pr_17
             
         }
 
+        class Media : Politic
+        {
+            public Media() : base()
+            {
+                base.countryName = "Лалаленд";
+                base.name = "СМИ";
+                base.publicationDate = 1990;
+                base.group = "Дарки";
+                base.populationThen = 100;
+                base.populationNow = 35;
+
+            }
+
+            ~Media()
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Сработал деструктор.");
+                Console.ForegroundColor= ConsoleColor.Blue;
+            }
+        }  
+
         static void HandleError(Exception ex) //вывод сообщения об ошибке
         {
             Console.ForegroundColor = ConsoleColor.Red;
@@ -60,7 +81,7 @@ namespace Pr_17
             Console.ForegroundColor = ConsoleColor.Blue;
         }
 
-        static void FormatErrorMessage() //вывод сообщения об ошибке при вводе значения если формат значения не соответсвует требуемуму
+        static void FormatErrorMessage() //вывод сообщения об ошибке при вводе значения если формат значения не соответствует требуемому
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("Ошибка!");
@@ -190,4 +211,9 @@ namespace Pr_17
             }
         }
     }
+
+
+    
+
+
 }
