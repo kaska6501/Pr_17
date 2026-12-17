@@ -9,7 +9,6 @@ namespace Pr_17
 {
     internal class Program
     {
-
         abstract class Politic //класс 
         {
             internal string countryName; //название страны
@@ -43,12 +42,19 @@ namespace Pr_17
                 return $"{group} | {populationThen} -> {populationNow}";
             }
 
+            ~Politic() //деструктор
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Сработал деструктор родительского класса.");
+                Console.ForegroundColor = ConsoleColor.Blue;
+            }
         }
 
         class Media : Politic //наследник
         {
             internal string magazineName; //название газеты
             internal ushort publicationDate; //дата публикации материала
+
             public Media() : base()
             {
                 base.countryName = "Лалаленд";
@@ -65,7 +71,7 @@ namespace Pr_17
             ~Media()
             {
                 Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Сработал деструктор.");
+                Console.WriteLine("Сработал деструктор наследника.");
                 Console.ForegroundColor = ConsoleColor.Blue;
             }
 
@@ -93,7 +99,7 @@ namespace Pr_17
 
             //метод для изменения данных
             public void InputInfo(string nameOfCountry, string nameOfValve, string groupName,
-                uint firstPopulation, uint secondPopulation, ushort dateOfPublication, string nameOfMagazine, bool yesOrNo) 
+                uint firstPopulation, uint secondPopulation, ushort dateOfPublication, string nameOfMagazine, bool yesOrNo)
             {
                 countryName = nameOfCountry;
                 name = nameOfValve;
