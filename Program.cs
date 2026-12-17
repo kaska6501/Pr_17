@@ -12,20 +12,22 @@ namespace Pr_17
 
         abstract class Politic //класс 
         {
-            protected string countryName;//название страны
-            protected string name; //название социального клапана
-            protected ushort publicationDate;//дата публикации материала
-            protected string group; //партия
-            protected uint populationThen; //количество последователей на момент публикации
-            protected uint populationNow; //количество последователей сейчас
-            //protected bool vote; //проголосуете ли вы за эту партию
+            internal string countryName; //название страны
+            internal string name; //название социального клапана
+            internal string group; //партия
+            internal uint populationThen; //количество последователей на момент публикации
+            internal uint populationNow; //количество последователей сейчас
+            internal bool vote; //проголосовал ли пользователь за эту партию
 
             public Politic()
             {
                 Console.WriteLine("Это конструктор абстрактного класса.");
             }
 
-            protected long Difference()
+            public abstract void PrintInfo(); //абстрактный метод для вывода информации
+
+            //индивидуальные методы 
+            protected long Difference() //расчет разницы
             {
                 return Math.Abs((long)populationThen - (long)populationNow);
             }
@@ -36,33 +38,27 @@ namespace Pr_17
                 return Math.Round(differenceinpercentages, 2);
             }
 
-            protected abstract void PrintInfo(); //метод для вывода информации
-            
-                //Console.WriteLine($"В {publicationDate} году в стране {countryName} в газете {magazineName} " +
-                //    $"была опубликована компрометирующая статья о партии {group}. Количество жителей страны, проголосовавших за эту партию в {publicationDate - 1} году " +
-                //    $"составляло {populationThen} человек. В этом году количество проголосовавших составляет {populationNow} человек. ");
-                //if (populationThen == 0 && populationNow == 0)
-                //    Console.WriteLine("Видимо, и без статьи партия была никому неинтересна((");
-                //else if (populationThen > populationNow)
-                //    Console.WriteLine($"Это меньше, чем в {publicationDate - 1} на {Difference()} " +
-                //$"человек - кол-во проголосовавших уменьшилось на {DifferenceInPercentages(populationThen)}%.");
-                //else if (populationThen < populationNow)
-                //    Console.WriteLine($"Это больше, чем в {publicationDate - 1} на {Difference()} " +
-                //$"человек - кол-во проголосовавших увеличилось на {DifferenceInPercentages(populationNow)}%.");
-                //else Console.WriteLine("Ничего не изменилось(");
-            
+            public virtual string ShortSummary() //виртуальный метод
+            {
+                return $"{group} | {populationThen} -> {populationNow}";
+            }
+
         }
 
-        class Media : Politic
+        class Media : Politic //наследник
         {
+            internal string magazineName; //название газеты
+            internal ushort publicationDate; //дата публикации материала
             public Media() : base()
             {
                 base.countryName = "Лалаленд";
                 base.name = "СМИ";
-                base.publicationDate = 1990;
                 base.group = "Дарки";
                 base.populationThen = 100;
                 base.populationNow = 35;
+                base.vote = true;
+                publicationDate = 1990;
+                magazineName = "ПроПолитику";
 
             }
 
@@ -70,9 +66,49 @@ namespace Pr_17
             {
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine("Сработал деструктор.");
-                Console.ForegroundColor= ConsoleColor.Blue;
+                Console.ForegroundColor = ConsoleColor.Blue;
             }
-        }  
+
+            protected int GetAge() //индивидуальный метод наследника
+            {
+                int currentYear = DateTime.Now.Year;
+                return currentYear - publicationDate;
+            }
+
+            public override void PrintInfo() //реализация абстрактного метода в наследнике
+            {
+                Console.WriteLine($"В {publicationDate} году в стране {countryName} в газете {magazineName} " +
+                    $"была опубликована компрометирующая статья о партии {group}. Количество жителей страны, проголосовавших за эту партию в {publicationDate - 1} году " +
+                    $"составляло {populationThen} человек. В этом году количество проголосовавших составляет {populationNow} человек. С момента публикации прошло {GetAge()} лет.");
+                if (populationThen == 0 && populationNow == 0)
+                    Console.WriteLine("Видимо, и без статьи партия была никому неинтересна((");
+                else if (populationThen > populationNow)
+                    Console.WriteLine($"Это меньше, чем в {publicationDate - 1} на {Difference()} " +
+                $"человек - кол-во проголосовавших уменьшилось на {DifferenceInPercentages(populationThen)}%.");
+                else if (populationThen < populationNow)
+                    Console.WriteLine($"Это больше, чем в {publicationDate - 1} на {Difference()} " +
+                $"человек - кол-во проголосовавших увеличилось на {DifferenceInPercentages(populationNow)}%.");
+                else Console.WriteLine("Ничего не изменилось(");
+            }
+
+            //метод для изменения данных
+            public void InputInfo(string nameOfCountry, string nameOfValve, string groupName,
+                uint firstPopulation, uint secondPopulation, ushort dateOfPublication, string nameOfMagazine, bool yesOrNo) 
+            {
+                countryName = nameOfCountry;
+                name = nameOfValve;
+                group = groupName;
+                populationThen = firstPopulation;
+                populationNow = secondPopulation;
+                publicationDate = dateOfPublication;
+                magazineName = nameOfMagazine;
+                vote = yesOrNo;
+            }
+            public override string ShortSummary() //переопределение метода
+            {
+                return base.ShortSummary() + $" | За {GetAge()} лет! | ";
+            }
+        }
 
         static void HandleError(Exception ex) //вывод сообщения об ошибке
         {
@@ -91,7 +127,7 @@ namespace Pr_17
 
         static string StringInput(string str, string defaultInput) // метод для корректного ввода строки
         {
-            if (string.IsNullOrWhiteSpace(str))
+            if (String.IsNullOrWhiteSpace(str))
             {
                 FormatErrorMessage();
                 Console.WriteLine(defaultInput);
@@ -114,18 +150,20 @@ namespace Pr_17
                 bool yesOrNo;
                 do
                 {
-                    Politic firstTry = new Politic(); //обьект с базовыми значениями
+                    Media firstTry = new Media(); //обьект с базовыми значениями
                     //пользователь вводит данные
                     Console.WriteLine("Пожалуйста, введите данные: ");
                     Console.Write("\tНазвание страны: ");
                     string nameOfCountry = StringInput(Console.ReadLine(), firstTry.countryName);
+                    Console.Write("\tНазвание социального клапана: ");
+                    string nameOfValve = StringInput(Console.ReadLine(), firstTry.name);
                     Console.Write("\tНазвание СМИ, в котором была опубликована статья: ");
                     string nameOfMagazine = StringInput(Console.ReadLine(), firstTry.magazineName);
                     Console.Write("\tНазвание партии: ");
                     string groupName = StringInput(Console.ReadLine(), firstTry.group);
                     Console.Write("\tГод публикации: ");
                     ushort defaultInput = firstTry.publicationDate;
-                    if (!ushort.TryParse(Console.ReadLine(), out dateOfPublication) || dateOfPublication > 2026 || dateOfPublication < 1970)
+                    if (!UInt16.TryParse(Console.ReadLine(), out dateOfPublication) || dateOfPublication > 2026 || dateOfPublication < 1970)
                     {
                         FormatErrorMessage();
                         dateOfPublication = defaultInput;
@@ -133,7 +171,7 @@ namespace Pr_17
                     }
                     uint defaultUint = firstTry.populationThen;
                     Console.Write("\tКоличество проголосовавших до публикации статьи: ");
-                    if (!uint.TryParse(Console.ReadLine(), out firstPopulation))
+                    if (!UInt32.TryParse(Console.ReadLine(), out firstPopulation))
                     {
                         FormatErrorMessage();
                         firstPopulation = defaultUint;
@@ -141,7 +179,7 @@ namespace Pr_17
                     }
                     defaultUint = firstTry.populationNow;
                     Console.Write("\tКоличество проголосовавших на последних выборах: ");
-                    if (!uint.TryParse(Console.ReadLine(), out secondPopulation))
+                    if (!UInt32.TryParse(Console.ReadLine(), out secondPopulation))
                     {
                         FormatErrorMessage();
                         secondPopulation = defaultUint;
@@ -171,9 +209,10 @@ namespace Pr_17
                         Console.ForegroundColor = ConsoleColor.Blue;
                     }
 
-                    firstTry.InputInfo(nameOfCountry, nameOfMagazine, dateOfPublication, groupName,
-                        firstPopulation, secondPopulation, yesOrNo); //обновляем поля
+                    firstTry.InputInfo(nameOfCountry, nameOfValve, groupName,
+                    firstPopulation, secondPopulation, dateOfPublication, nameOfMagazine, yesOrNo);//обновляем поля
                     firstTry.PrintInfo(); //вывод информации
+                    Console.WriteLine($"Короче говоря: {firstTry.ShortSummary()}");
                     Console.WriteLine("Введите 'да' если хотите повторить программу, иначе - 'нет'. "); //многократное выполнение программы
                     repeatAnswer = Console.ReadLine();
                     repeatAnswer = repeatAnswer.ToLower();
@@ -211,9 +250,4 @@ namespace Pr_17
             }
         }
     }
-
-
-    
-
-
 }
