@@ -123,12 +123,11 @@ namespace Pr_17
             Console.ForegroundColor = ConsoleColor.Blue;
         }
 
-        static void FormatErrorMessage() //вывод сообщения об ошибке при вводе значения если формат значения не соответствует требуемому
+        static void FormatErrorMessage() //вывод сообщения об ошибке при вводе значения если формат значения не соответсвует требуемуму
         {
             Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Ошибка!");
+            Console.Write("\tПрограмма не поняла что вы написали, придется использовать базовое значение: ");
             Console.ForegroundColor = ConsoleColor.Blue;
-            Console.Write("\tИспользую базовое значение: ");
         }
 
         static string StringInput(string str, string defaultInput) // метод для корректного ввода строки
